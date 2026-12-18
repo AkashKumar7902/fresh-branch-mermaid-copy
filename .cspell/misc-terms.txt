@@ -1,0 +1,15 @@
+BRANDES
+browserlist
+Buzan
+circo
+geomean
+GHSA
+handDrawn
+KOEPF
+MMLU
+neato
+newbranch
+renovatebot
+validify
+unstubbed
+supercalifragilisticexpialidociousness
