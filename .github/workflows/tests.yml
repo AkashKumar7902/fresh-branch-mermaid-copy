@@ -1,4 +1,4 @@
-name: Tests and SonarQube
+name: Tests
 
 on:
   push:
@@ -11,12 +11,12 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: sonar-${{ github.ref }}
+  group: tests-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   sonar:
-    name: Tests, coverage and SonarQube
+    name: Tests with coverage
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -44,10 +44,3 @@ jobs:
           else
             pnpm exec vitest run --coverage.enabled --coverage.reporter=lcov --coverage.reportOnFailure
           fi
-      - name: SonarQube scan
-        if: ${{ always() && steps.tests.outcome != 'skipped' }}
-        uses: SonarSource/sonarqube-scan-action@v5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_SCANNER_OPTS: -Xmx4g
