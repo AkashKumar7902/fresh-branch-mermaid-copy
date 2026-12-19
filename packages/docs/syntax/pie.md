@@ -83,3 +83,4 @@ Possible pie diagram configuration parameters:
 | `donutHole`      | Donut hole ratio. Valid values are from `0` to `0.9`.                                                        | `0`           |
 | `legendPosition` | Legend's position relative to the chart. Valid values are `top`, `bottom`, `left`, `right`, and `center`.    | `right`       |
 | `highlightSlice` | Highlight specific slice with matching label. Set to 'hover' to highlight hovered slice.                     |               |
+
