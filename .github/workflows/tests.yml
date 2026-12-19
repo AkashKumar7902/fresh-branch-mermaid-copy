@@ -1,0 +1,46 @@
+name: Tests
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sonar:
+    name: Tests with coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Tests with coverage
+        id: tests
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -o pipefail
+          if [ -n "$BASE_REF" ]; then
+            # A pull request: the packages it changes, as Mermaid's skill scopes its checks.
+            mapfile -t dirs < <(git diff --name-only "origin/$BASE_REF...HEAD" | awk -F/ '$1=="packages" && NF>2 {print "packages/"$2}' | sort -u)
+            echo "Packages changed: ${dirs[*]:-none}"
+            if [ "${#dirs[@]}" -eq 0 ]; then mkdir -p coverage && : > coverage/lcov.info && exit 0; fi
+            pnpm exec vitest run --coverage.enabled --coverage.reporter=lcov --coverage.reportOnFailure "${dirs[@]}"
+          else
+            pnpm exec vitest run --coverage.enabled --coverage.reporter=lcov --coverage.reportOnFailure
+          fi
