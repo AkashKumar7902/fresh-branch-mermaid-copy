@@ -1,9 +1,7 @@
 name: Tests
 
+# Started by hand. Each night runs the tests of what it ports on its own machine.
 on:
-  push:
-    branches: [develop]
-  pull_request:
   workflow_dispatch:
 
 permissions:
