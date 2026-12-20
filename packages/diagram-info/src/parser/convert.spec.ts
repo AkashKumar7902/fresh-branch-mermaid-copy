@@ -76,3 +76,129 @@ describe('info value conversion', () => {
     }
   });
 });
+
+describe('probe 1', () => {
+  it('adds 0', () => {
+    const values = [0, 1, 2];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(3);
+  });
+  it('adds 1', () => {
+    const values = [1, 2, 3];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(6);
+  });
+  it('adds 2', () => {
+    const values = [2, 3, 4];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(9);
+  });
+  it('adds 3', () => {
+    const values = [3, 4, 5];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(12);
+  });
+  it('adds 4', () => {
+    const values = [4, 5, 6];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(15);
+  });
+  it('adds 5', () => {
+    const values = [5, 6, 7];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(18);
+  });
+  it('adds 6', () => {
+    const values = [6, 7, 8];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(21);
+  });
+  it('adds 7', () => {
+    const values = [7, 8, 9];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(24);
+  });
+  it('adds 8', () => {
+    const values = [8, 9, 10];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(27);
+  });
+  it('adds 9', () => {
+    const values = [9, 10, 11];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(30);
+  });
+  it('adds 10', () => {
+    const values = [10, 11, 12];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(33);
+  });
+  it('adds 11', () => {
+    const values = [11, 12, 13];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(36);
+  });
+});
+
+describe('probe 2', () => {
+  it('adds 0', () => {
+    const values = [0, 1, 2];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(3);
+  });
+  it('adds 1', () => {
+    const values = [1, 2, 3];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(6);
+  });
+  it('adds 2', () => {
+    const values = [2, 3, 4];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(9);
+  });
+  it('adds 3', () => {
+    const values = [3, 4, 5];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(12);
+  });
+  it('adds 4', () => {
+    const values = [4, 5, 6];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(15);
+  });
+  it('adds 5', () => {
+    const values = [5, 6, 7];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(18);
+  });
+  it('adds 6', () => {
+    const values = [6, 7, 8];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(21);
+  });
+  it('adds 7', () => {
+    const values = [7, 8, 9];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(24);
+  });
+  it('adds 8', () => {
+    const values = [8, 9, 10];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(27);
+  });
+  it('adds 9', () => {
+    const values = [9, 10, 11];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(30);
+  });
+  it('adds 10', () => {
+    const values = [10, 11, 12];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(33);
+  });
+  it('adds 11', () => {
+    const values = [11, 12, 13];
+    const total = values.reduce((sum, value) => sum + value, 0);
+    expect(total).toBe(36);
+  });
+});
