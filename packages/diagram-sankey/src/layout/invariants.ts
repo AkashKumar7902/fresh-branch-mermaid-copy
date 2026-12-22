@@ -68,7 +68,7 @@ function order({ model, layout, out }: Check): void {
 }
 
 /**
- * The padding (nodePadding, + valuePadding under showValues, less when the tallest column would
+ * The padding (nodePadding, less when the tallest column would
  * not fit); nodes inside the extent and nodeWidth wide; one x per layer, layers left to right;
  * nodes in one layer apart by the padding.
  */
@@ -81,7 +81,7 @@ function columns({ layout, config, tol, out }: Check): void {
   }
   let tallest = 0;
   for (const c of byLayer.values()) tallest = Math.max(tallest, c.length);
-  const asked = config.nodePadding + (config.showValues ? SANKEY_METRICS.valuePadding : 0);
+  const asked = config.nodePadding;
   const padding = tallest > 1 ? Math.min(asked, config.height / (tallest - 1)) : asked;
   if (Math.abs(layout.padding - padding) > tol)
     out.push(`padding ${layout.padding}, not ${padding}`);

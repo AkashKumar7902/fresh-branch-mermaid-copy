@@ -143,6 +143,7 @@ function drawLinks(scene: Scene): void {
       d: w.path().moveTo(from.x, from.y).curveTo(c1.x, c1.y, c2.x, c2.y, to.x, to.y).done(),
       stroke: linkStroke(scene, link),
       'stroke-width': link.strokeWidth,
+      'vector-effect': 'non-scaling-stroke',
     });
     w.close();
   }

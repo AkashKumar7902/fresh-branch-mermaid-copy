@@ -123,8 +123,8 @@ export interface SankeyLayout {
   readonly width: number;
   readonly height: number;
   /**
-   * The padding between the nodes of a column: `nodePadding` (+ `valuePadding` under
-   * `showValues`), less when a column would not fit (d3's `py`). Not drawn.
+   * The padding between the nodes of a column: `nodePadding` (`showValues` adds none, D954),
+   * less when a column would not fit (d3's `py`). Not drawn.
    */
   readonly padding: number;
   /** One per model node, in model order (v12's SVG order). */

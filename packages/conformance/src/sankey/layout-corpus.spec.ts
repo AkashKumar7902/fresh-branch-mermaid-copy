@@ -26,7 +26,7 @@ const ALIGNS = ['justify', 'left', 'right', 'center'] as const;
 const CONFIGS: readonly Record<string, unknown>[] = [
   {},
   { showValues: false, labelStyle: 'outlined' },
-  { width: 410, nodeWidth: 20, nodePadding: 0, labelStyle: 'outlined' },
+  { width: 410, nodeWidth: 20, nodePadding: 15, labelStyle: 'outlined' },
   { width: 800, height: 500, prefix: '$', suffix: 'B', nodeColors: { a: '#123456' } },
   { height: 60 },
   { height: 0, width: 10, nodeWidth: 0 },
@@ -58,8 +58,8 @@ describe('sankey layout invariants on parser-produced fixtures', () => {
     const failures: string[] = [];
     let nodes = 0;
     for (const item of corpus) nodes += violations(item.source, item.id, failures);
-    // The 18 restored fixtures, the 9 baselines (#503), D690's, and #1368's two label fixtures.
-    expect(corpus.filter((i) => i.id.startsWith('e2e/') && !i.id.endsWith(')')).length).toBe(30);
+    // The 18 restored fixtures, the 9 baselines (#503), D690's, and #1368's two label fixtures, and PR 6970's link thickness fixture.
+    expect(corpus.filter((i) => i.id.startsWith('e2e/') && !i.id.endsWith(')')).length).toBe(31);
     expect(nodes).toBeGreaterThan(3000);
     expect(failures.slice(0, 10)).toEqual([]);
   }, 300_000);

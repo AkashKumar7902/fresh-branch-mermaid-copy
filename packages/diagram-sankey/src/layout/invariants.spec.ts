@@ -76,7 +76,7 @@ describe('sankeyLayoutViolations', () => {
     }));
     expect(v).toEqual(
       expect.arrayContaining([
-        expect.stringMatching(/^the links at d are [\d.]+ wide, not 373$/),
+        expect.stringMatching(/^the links at d are [\d.]+ wide, not (388|387\.9+\d*)$/),
         expect.stringMatching(/^link 3 is [\d.]+ wide$/),
       ])
     );
