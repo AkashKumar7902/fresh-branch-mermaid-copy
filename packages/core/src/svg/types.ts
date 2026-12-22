@@ -118,6 +118,8 @@ export interface AttrTypes {
   'stroke-linejoin': 'miter' | 'round' | 'bevel';
   'stroke-miterlimit': number;
   'stroke-opacity': number | SafeValue;
+  /** A sankey link keeps its stroke width under the viewBox's scale (D954). */
+  'vector-effect': 'non-scaling-stroke';
   opacity: number | SafeValue;
   /** The theme's drop shadow (#85): a checked `drop-shadow(…)` list or a theme variable. */
   filter: SafeFilter | ThemeRef;

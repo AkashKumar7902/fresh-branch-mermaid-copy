@@ -29,7 +29,7 @@ export const ALLOWED_ATTRS: ReadonlySet<string> = new Set(
       'style transform pointer-events cursor ' +
       'x y x1 y1 x2 y2 cx cy r rx ry dx dy d points ' +
       'fill fill-opacity fill-rule clip-rule ' +
-      'stroke stroke-width stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity ' +
+      'stroke stroke-width stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity vector-effect ' +
       'opacity filter color font-family font-size font-weight font-style ' +
       'text-anchor dominant-baseline text-decoration letter-spacing xml:space ' +
       'href target rel attributeName from to values keyTimes keyPoints calcMode path dur repeatCount offset stop-color stop-opacity gradientUnits'
@@ -109,6 +109,7 @@ const KEYWORDS: { readonly [K in AllowedAttr]?: readonly Extract<AttrTypes[K], s
   'stroke-dasharray': ['none'],
   'stroke-linecap': ['butt', 'round', 'square'],
   'stroke-linejoin': ['miter', 'round', 'bevel'],
+  'vector-effect': ['non-scaling-stroke'],
   'font-weight': ['normal', 'bold'],
   'font-style': ['normal', 'italic'],
   'text-anchor': ['start', 'middle', 'end'],

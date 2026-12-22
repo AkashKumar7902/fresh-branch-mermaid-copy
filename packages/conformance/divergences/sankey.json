@@ -278,5 +278,13 @@
     "reason": "A cycle among the links (a self-link included) parses in v12 and then makes d3-sankey throw `circular link` at render; v13 rejects it at parse with SANKEY_CYCLE, at the cycle's first link (D393, MIGRATION.md, #496).",
     "owner": "#496",
     "since": "2026-11-08"
+  },
+  {
+    "id": "sankey-layout/show-values-padding",
+    "inputHash": "sha256:0d53430afe8cdc34",
+    "kind": "model",
+    "reason": "D954: with `showValues` on, v13 pads the nodes of a column by `nodePadding` alone and draws each link with `vector-effect=\"non-scaling-stroke\"`, where v12 added 15 to the padding, which squeezed the links (a render difference: the parsed model is the same).",
+    "owner": "D954",
+    "since": "2026-12-22"
   }
 ]

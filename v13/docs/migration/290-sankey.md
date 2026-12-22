@@ -52,3 +52,8 @@
 - **Limits** (R-SEC-5): a diagram may have up to `limits.maxNodes` nodes (10,000) and
   `limits.maxEdges` links (5,000); over either, render rejects with a `LIMIT` `MermaidError`.
   v12 had no such limit. Only the integrator can raise them ([Limits](#limits)).
+- **`showValues` and link thickness (D954).** v12 added 15 to `nodePadding` when `showValues`
+  was on, which squeezed the links of a column with several nodes, so a link was thinner with
+  `showValues` on than off. v13 pads the nodes by `nodePadding` alone whichever way `showValues`
+  is set, so the links keep their thickness; the default config (`showValues: true`) therefore
+  lays out differently from v12.

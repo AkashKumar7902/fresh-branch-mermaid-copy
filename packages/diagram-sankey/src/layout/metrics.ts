@@ -7,8 +7,6 @@
 
 /** The sankey layout's fixed lengths and factors. */
 export interface SankeyMetrics {
-  /** v12 adds this to `nodePadding` when `showValues` is on (`:123`): room for the value. */
-  readonly valuePadding: number;
   /** A label sits this far left of `x0` or right of `x1` (`:193-202`). */
   readonly labelGap: number;
   /** `g.node-labels` `font-size` (`:206`): labels are measured and drawn at it. */
@@ -32,7 +30,6 @@ export interface SankeyMetrics {
 }
 
 export const SANKEY_METRICS: SankeyMetrics = {
-  valuePadding: 15,
   labelGap: 6,
   fontSize: 14,
   labelShiftEm: 0.35,

@@ -70,7 +70,8 @@ function differences(model: SankeyModel, section: Record<string, unknown>): stri
       nodes: model.nodes.map((n) => n.id),
       links: model.links.map((l) => ({ source: l.source, target: l.target, value: l.flow })),
     },
-    options
+    // D954: v13 adds no padding under `showValues`, where v12 added 15; compare as if it were off.
+    { ...options, showValues: false }
   );
   if (graph.nodes.some((n) => [n.x0, n.x1, n.y0, n.y1].some(Number.isNaN))) return ['d3 NaN'];
   const layout = layoutSankey(model, sankeyTestContext(theme, section));

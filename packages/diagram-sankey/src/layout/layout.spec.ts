@@ -42,7 +42,7 @@ function lay(src: string, sankey: Record<string, unknown> = {}, measurer = tenPx
 const node = (l: SankeyLayout, id: string) => l.nodes.find((n) => n.id === id)!;
 
 // a → b (10), a → c (5): two layers; the right column is the tallest, so it sets ky and fills
-// the height: ky = min(400 / 15, (400 - 27) / 15) = 373 / 15.
+// the height: ky = min(400 / 15, (400 - 12) / 15) = 388 / 15.
 const FORK = 'sankey\na,b,10\na,c,5';
 
 describe('sankey layout: d3-sankey as v12 configures it', () => {
@@ -55,20 +55,20 @@ describe('sankey layout: d3-sankey as v12 configures it', () => {
     expect([node(w, 'c').x0, node(w, 'c').x1]).toEqual([390, 410]);
   });
 
-  it('pads nodes by nodePadding, plus 15 under showValues', () => {
-    expect(lay(FORK).padding).toBe(27);
+  it('pads nodes by nodePadding, with nothing added under showValues (D954)', () => {
+    expect(lay(FORK).padding).toBe(12);
     expect(lay(FORK, { showValues: false }).padding).toBe(12);
     expect(lay(FORK, { nodePadding: 30, showValues: false }).padding).toBe(30);
-    // A column of two nodes in 20 px cannot keep 27 apart: d3 pads by the height.
-    expect(lay(FORK, { height: 20 }).padding).toBe(20);
+    // A column of two nodes in 8 px cannot keep 12 apart: d3 pads by the height.
+    expect(lay(FORK, { height: 8 }).padding).toBe(8);
   });
 
   it('scales node heights so the tallest column fills the extent', () => {
     const l = lay(FORK);
-    const ky = 373 / 15;
+    const ky = 388 / 15;
     expect(node(l, 'b').y0).toBeCloseTo(0, 9);
     expect(node(l, 'b').y1).toBeCloseTo(10 * ky, 9);
-    expect(node(l, 'c').y0).toBeCloseTo(10 * ky + 27, 9);
+    expect(node(l, 'c').y0).toBeCloseTo(10 * ky + 12, 9);
     expect(node(l, 'c').y1).toBeCloseTo(400, 9);
     expect(node(l, 'a').y1 - node(l, 'a').y0).toBeCloseTo(15 * ky, 9);
     expect(l.links[0]!.width).toBeCloseTo(10 * ky, 9);
@@ -108,7 +108,7 @@ describe('sankey layout: d3-sankey as v12 configures it', () => {
 
   it('spreads nodes 0 high when every flow is 0, where d3 wrote NaN', () => {
     const l = lay('sankey\na,b,0');
-    // One node per column: d3 places it (400 - 27 + 27) / 2 down.
+    // One node per column: d3 places it (400 - 12 + 12) / 2 down.
     expect(l.nodes.map((n) => [n.y0, n.y1])).toEqual([
       [200, 200],
       [200, 200],

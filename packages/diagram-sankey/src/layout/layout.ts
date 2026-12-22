@@ -125,7 +125,8 @@ export function layoutSankey(model: SankeyModel, ctx: SankeyLayoutContext): Sank
     target: indexOf.get(l.target)!,
     flow: l.flow,
   }));
-  const padding = config.nodePadding + (config.showValues ? m.valuePadding : 0);
+  // `showValues` adds no padding (D954; v12 added 15, which squeezed the links).
+  const padding = config.nodePadding;
   const graph = d3Sankey(model.nodes.length, links, {
     nodeWidth: config.nodeWidth,
     nodePadding: padding,
