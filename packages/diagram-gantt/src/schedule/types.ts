@@ -29,7 +29,10 @@ export interface ScheduledTask {
   readonly end?: number;
   /** Where the bar ends when excluded days pushed the end out (v12 `renderEndTime`). */
   readonly renderEnd?: number;
-  /** The end field reads as `YYYY-MM-DD`, whatever the format (v12 `manualEndTime`). */
+  /**
+   * The end field reads as `YYYY-MM-DD` whatever the format (v12 `manualEndTime`), or as a date in
+   * `dateFormat` (D970, which v12 does not fix): excluded days never push it.
+   */
   readonly manualEnd: boolean;
   /** v12's row: source order among the tasks that are not `vert`; -1 for `vert`. */
   readonly order: number;

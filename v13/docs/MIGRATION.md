@@ -2301,6 +2301,12 @@ strings; the schedule is compared with v12's DB at a fixed instant). The differe
   later ids once an earlier id resolves, and forward-reference chains resolve past v12's 11-pass
   limit. A circular reference such as `a : a, after x b, 1d` with `b : b, after a, 1d` stays
   unresolved and emits `GANTT_UNRESOLVED_TASK` instead of silently ignoring `b`.
+- **Explicit end dates in `dateFormat` stay fixed (D970):** v12 treated an end as fixed only when
+  it read as `YYYY-MM-DD`, so with a custom `dateFormat` (`DD.MM.YYYY`, `YYYY-MM-DD HH:mm:ss`)
+  and `excludes`, an explicit end such as `31.10.2021` was pushed out over the excluded days and
+  the tasks `after` it started later (#2147, #6884). v13 also keeps an end that reads as a date in
+  `dateFormat` where it was written; `YYYY-MM-DD` ends and durations schedule as in v12. The
+  schedule parity lists the corpus sources it changes.
 - **Nothing at NaN (D277, R-LAYOUT-3):** a chart with nothing to schedule draws its title and
   an empty plot with no ticks; a task in a cycle of `after`/`until` keeps its row but draws no
   bar; an `x`/`X` timestamp past the `Date` range is an invalid date; a bar whose `until` is

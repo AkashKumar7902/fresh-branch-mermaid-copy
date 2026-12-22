@@ -29,7 +29,9 @@ import type { V12Task } from './v12-schedule.ts';
  * A reference to an id the text never declares compares with the today fallback, not with
  * v12's stale `taskDb` (`v12-schedule.ts` flushes it).
  *
- * Listed: `topAxis` (D273), which v12's grammar rejects and v13 draws; and `#4424`'s multi-id
+ * Listed: `topAxis` (D273), which v12's grammar rejects and v13 draws; the sources
+ * {@link d970Explains} recognises, whose explicit end in a custom `dateFormat` v13 never pushes
+ * (D970); and `#4424`'s multi-id
  * forward-reference fixture, whose `node2`/`id2` dates are adjusted to the fixed values while all
  * other tasks and fields are still compared against v12.
  */
@@ -104,6 +106,32 @@ function v12Failure(error: string, model: GanttModel | undefined): Omit<Failure,
   return { kind: 'parse' };
 }
 
+/**
+ * D970: v13 also fixes an end written in `dateFormat` (v12 fixed only `YYYY-MM-DD`), so a source
+ * with a custom `dateFormat` and an explicit end schedules differently from v12's runtime: the
+ * end is `manualEnd` (never pushed over excluded days) and what follows it moves with it. The
+ * signature is a task v12 left unfixed that v13 fixed, over the same tasks (ids, tags, order).
+ * Where D970 changes nothing, v12 still decides: without `excludes` nothing is pushed, so every
+ * start, end and renderEnd must equal v12's; with them, a task that v13 fixed keeps v12's start,
+ * and every task before the first fixed one keeps all its times.
+ */
+function d970Explains(v12: readonly Times[], v13: readonly Times[], source: string): boolean {
+  if (v12.length !== v13.length) return false;
+  const hasExcludes = /^\s*excludes\b/m.test(source);
+  let flipped = false;
+  for (const [i, a] of v12.entries()) {
+    const b = v13[i]!;
+    if (a.id !== b.id || a.order !== b.order || a.tags.join() !== b.tags.join()) return false;
+    if (b.manualEnd && !a.manualEnd) {
+      flipped = true;
+      if (a.start !== b.start) return false;
+    } else if (a.manualEnd !== b.manualEnd) return false;
+    const same = a.start === b.start && a.end === b.end && a.renderEnd === b.renderEnd;
+    if (!same && (!hasExcludes || !flipped)) return false;
+  }
+  return flipped;
+}
+
 const ISSUE_4424_FIXTURE =
   'e2e/nightly-check/should-wait-for-later-after-and-until-ids-issue-4424.mmd';
 
@@ -140,6 +168,7 @@ describe('schedule parity with v12 getTasks()', () => {
     const items = await ganttScheduleCorpus();
     const captured = layoutV12('gantt');
     const diffs: string[] = [];
+    let d970 = 0;
     let compared = 0;
     let scheduled = 0;
     let failedAtTask = 0;
@@ -170,13 +199,20 @@ describe('schedule parity with v12 getTasks()', () => {
         scheduled++;
         const want = JSON.stringify(expectedTasks(item.id, v12.tasks));
         const got = JSON.stringify(v13.tasks);
-        if (want !== got) diffs.push(`${at}:\n  v12 ${want}\n  v13 ${got}`);
+        if (want !== got) {
+          if (d970Explains(expectedTasks(item.id, v12.tasks), v13.tasks, item.source)) d970++;
+          else
+            diffs.push(`${at}:
+  v12 ${want}
+  v13 ${got}`);
+        }
       }
     process.stdout.write(
       `schedule parity: ${items.length} sources x ${GANTT_NOWS.length} instants, ${compared} compared, ` +
         `${scheduled} scheduled, ${failedAtTask} rejected at the same task\n`
     );
     expect(diffs.slice(0, 20)).toEqual([]);
+    expect(d970).toBeGreaterThan(0);
     // Most sources schedule; the rest are rejected the same way.
     expect(scheduled).toBeGreaterThan(compared / 2);
     expect(failedAtTask).toBeGreaterThan(100);

@@ -5,7 +5,8 @@
  * fixed pass cap, #4424). `after` waits for every referenced task's end and takes the latest;
  * `until` waits for every referenced task's start and takes the earliest (last definition wins).
  * Unknown ids fall back to local midnight of `now`, excluded days push an end out one day each
- * (at most 10,000), and an end written as `YYYY-MM-DD` is never pushed, whatever the format.
+ * (at most 10,000), and an end written as `YYYY-MM-DD` or in `dateFormat` is never pushed (D970;
+ * v12 fixed only `YYYY-MM-DD`).
  *
  * Where v12 threw (`Invalid date:`, a TypeError for a first task with no start or for more
  * than three fields, the 10,000-day guard) this throws a {@link ScheduleError} for the task.
@@ -200,9 +201,17 @@ class Scheduler {
     if (end === undefined) return;
     s.end = end;
     s.processed = true;
-    s.manualEnd = parseStrict(task.end, MANUAL_END_FORMAT, this.nowDate) !== undefined;
+    s.manualEnd = this.isAbsoluteEnd(task.end);
     if (this.hasExcludes && !s.manualEnd) this.pushEnd(i, s);
     this.wake(i, this.waitEnd);
+  }
+
+  /** An end written as a date in `dateFormat` (D970) or as `YYYY-MM-DD` (v12) is fixed: never pushed. */
+  private isAbsoluteEnd(end: string): boolean {
+    return (
+      parseStrict(end, this.format, this.nowDate) !== undefined ||
+      parseStrict(end, MANUAL_END_FORMAT, this.nowDate) !== undefined
+    );
   }
 
   private resolveStart(i: number, task: ScheduleTask): number | undefined {
