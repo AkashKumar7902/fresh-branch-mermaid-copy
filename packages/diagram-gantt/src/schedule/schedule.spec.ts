@@ -207,17 +207,19 @@ describe('schedule follows v12 getTasks()', () => {
     expect(s.tasks[0]!.end).toBe(d(2024, 3, 4));
   });
 
-  it('never pushes an end written as YYYY-MM-DD, whatever the format', () => {
-    // `2019-02-08` is not a `DD/MM/YYYY` date, so it is read as a duration (invalid: no
-    // duration), yet v12 still marks it manual and skips the excludes.
+  it('never pushes an end written in the dateFormat (D955)', () => {
+    // v12 tested only `YYYY-MM-DD`; v13 tests the chart's own format, so a `DD/MM/YYYY` end is
+    // manual and an `YYYY-MM-DD` one is not (it is no `DD/MM/YYYY` date, so it is a duration).
     const s = run(
       new FixtureDb()
         .setDateFormat('DD/MM/YYYY')
         .setExcludes('weekends')
-        .addTask('t', 'id1,01/02/2019,2019-02-08')
+        .addTask('t', 'id1,01/02/2019,08/02/2019')
+        .addTask('u', 'id2,01/02/2019,2019-02-08')
     );
     expect(s.tasks[0]!.manualEnd).toBe(true);
-    expect(s.tasks[0]!.end).toBe(d(2019, 2, 1));
+    expect(s.tasks[0]!.end).toBe(d(2019, 2, 8));
+    expect(s.tasks[1]!.manualEnd).toBe(false);
   });
 
   it('adds a day to end dates under inclusiveEndDates, not to durations', () => {

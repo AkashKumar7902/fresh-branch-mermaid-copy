@@ -2312,6 +2312,13 @@ strings; the schedule is compared with v12's DB at a fixed instant). The differe
   text with the `topAxis` statement failed. v13 accepts it and draws the top axis, as
   `gantt.topAxis` does. A listed parity divergence; nothing that rendered in v12 changes.
 
+- **A fixed end in the `dateFormat` is not pushed by `excludes` (D955, mermaid-js/mermaid#6884):**
+  v12 treated an end as fixed only when it was a `YYYY-MM-DD` date, so under
+  `dateFormat YYYY-MM-DD HH:mm:ss` with `excludes` an end such as `2025-09-25 15:00:00` was
+  stretched past the excluded days. v13 treats an end that is a date in the chart's `dateFormat`
+  as fixed: `endTime` stays as written and `renderEndTime` is unset. Durations and
+  `YYYY-MM-DD` ends under `dateFormat YYYY-MM-DD` schedule as in v12.
+
 ### Text
 
 - **Tags and markdown strings draw (D803, amends D263):** the title, section names and task

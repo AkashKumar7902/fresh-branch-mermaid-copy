@@ -29,7 +29,8 @@ import type { V12Task } from './v12-schedule.ts';
  * A reference to an id the text never declares compares with the today fallback, not with
  * v12's stale `taskDb` (`v12-schedule.ts` flushes it).
  *
- * Listed: `topAxis` (D273), which v12's grammar rejects and v13 draws; and `#4424`'s multi-id
+ * Listed: `topAxis` (D273), which v12's grammar rejects and v13 draws; a chart whose `dateFormat`
+ * is not `YYYY-MM-DD` and whose `manualEnd` differs from v12's (D955); and `#4424`'s multi-id
  * forward-reference fixture, whose `node2`/`id2` dates are adjusted to the fixed values while all
  * other tasks and fields are still compared against v12.
  */
@@ -104,6 +105,7 @@ function v12Failure(error: string, model: GanttModel | undefined): Omit<Failure,
   return { kind: 'parse' };
 }
 
+const MANUAL_END_FORMAT = 'YYYY-MM-DD';
 const ISSUE_4424_FIXTURE =
   'e2e/nightly-check/should-wait-for-later-after-and-until-ids-issue-4424.mmd';
 
@@ -111,6 +113,12 @@ const ISSUE_4424_FIXTURE =
 function listed(v12: GanttV12, v13: V13Schedule): string | undefined {
   // v12's grammar threw on `topAxis` before scheduling; v13 schedules (and may reject) it.
   if (!v12.ok && v12.error.includes('TopAxis') && v13.model?.topAxis) return 'topAxis (D273)';
+  // D955: v12 marked an end manual only when it was a `YYYY-MM-DD` date; v13 uses the chart's
+  // `dateFormat`, so a chart in another format may differ in `manualEnd` and what follows from it.
+  if (v12.ok && v13.ok && v13.model.dateFormat.trim() !== MANUAL_END_FORMAT) {
+    const differs = v12.tasks.some((t, i) => t.manualEnd !== v13.tasks[i]?.manualEnd);
+    if (differs) return 'manual end in the dateFormat (D955)';
+  }
   return undefined;
 }
 

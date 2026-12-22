@@ -248,8 +248,8 @@ describe('gantt layout follows ganttRenderer.js', () => {
 
   it('clamps an excluded run that starts before the plot to its left edge (#774)', () => {
     // Fri Jul 4 20:30:30 starts the plot; the Fri–Sat weekend run starts at Fri 00:00, before it.
-    // v12 draws that rect at a negative x, clipped by its `0 0 w h` viewBox. The end is pushed
-    // out to Wed Jul 9 10:30:30, so the domain is 110 h.
+    // v12 draws that rect at a negative x, clipped by its `0 0 w h` viewBox. The end is in the
+    // dateFormat, so it is fixed (D955) and stays Tue Jul 8 10:30:30: the domain is 86 h.
     const { layout } = lay(
       fixture()
         .setDateFormat('YYYY-MM-DD HH:mm:ss')
@@ -257,9 +257,9 @@ describe('gantt layout follows ganttRenderer.js', () => {
         .setWeekend('friday')
         .addTask('a', 'a1,2025-07-04 20:30:30,2025-07-08 10:30:30')
     );
-    expect(layout.domain!.end - layout.domain!.start).toBe(110 * 3600 * 1000);
-    // From the plot's left edge to Sat Jul 5 23:59:59.999, 27.49 h in: round(1050 · 27.49 / 110).
-    expect(layout.excludes).toEqual([{ x: 75, y: 35, width: 262, height: 124 - 85 }]);
+    expect(layout.domain!.end - layout.domain!.start).toBe(86 * 3600 * 1000);
+    // From the plot's left edge to Sat Jul 5 23:59:59.999, 27.49 h in: round(1050 · 27.49 / 86).
+    expect(layout.excludes).toEqual([{ x: 75, y: 35, width: 336, height: 124 - 85 }]);
     expect(layout.bounds).toEqual({ x: 0, y: 0, width: 1200, height: layout.height });
   });
 
