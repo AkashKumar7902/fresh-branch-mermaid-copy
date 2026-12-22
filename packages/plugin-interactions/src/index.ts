@@ -84,11 +84,14 @@ function clickableElements(svg: Element, ids: ReadonlySet<string>): Map<string, 
 interface Callbacks {
   readonly bindings: Binding[];
   /** `true` under `securityLevel: 'loose'`; otherwise warns `CALLBACK_IGNORED` once. */
-  readonly allow: () => boolean;
+  readonly allow: (subject?: string) => boolean;
 }
 
-const NOT_LOOSE =
-  "Click callbacks are ignored: they run only with `initialize({ securityLevel: 'loose' })`.";
+/** Names the first ignored node and the level in force (PR 8183). */
+function notLoose(level: string, id: string | undefined): string {
+  const node = id === undefined ? '' : ` for node "${id}"`;
+  return `Click callbacks are ignored${node}: they run only with \`initialize({ securityLevel: 'loose' })\`, but the level is "${level}".`;
+}
 
 /**
  * `click … callback` / `call` (`AstCallback`), bound to the nodes' `g.node[data-id]`: flowchart
@@ -105,12 +108,13 @@ const callbacks = defineFeature<Callbacks>({
   start(ctx) {
     return {
       bindings: [],
-      allow: looseGate(ctx, 'CALLBACK_IGNORED', NOT_LOOSE),
+      allow: looseGate(ctx, 'CALLBACK_IGNORED', notLoose),
     };
   },
   collect(value, acc) {
     if (!isBag(value) || typeof value.name !== 'string' || !Array.isArray(value.targets)) return;
-    if (!acc.allow()) return;
+    const first = value.targets.find((id): id is string => typeof id === 'string');
+    if (!acc.allow(first)) return;
     const { name, args } = value;
     for (const id of value.targets)
       if (typeof id === 'string')

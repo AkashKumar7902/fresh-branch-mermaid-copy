@@ -43,16 +43,24 @@ export function isBag(value: unknown): value is Record<string, unknown> {
 /**
  * Gate for features that run only under `securityLevel: 'loose'` (D554, amended by D854).
  * Returns `true` when the render's level is `'loose'`; otherwise warns once with `code` and
- * `message` and returns `false`.
+ * `message` and returns `false`. A `message` function gets the level in force and the `subject`
+ * (the first ignored item, such as a node id) passed to the gate.
  */
-export function looseGate(ctx: HookContext, code: string, message: string): () => boolean {
+export function looseGate(
+  ctx: HookContext,
+  code: string,
+  message: string | ((level: string, subject: string | undefined) => string)
+): (subject?: string) => boolean {
   const loose = ctx.securityLevel === 'loose';
   let warned = false;
-  return () => {
+  return (subject) => {
     if (loose) return true;
     if (!warned) {
       warned = true;
-      ctx.warn({ code, message });
+      ctx.warn({
+        code,
+        message: typeof message === 'string' ? message : message(ctx.securityLevel, subject),
+      });
     }
     return false;
   };
