@@ -6,5 +6,13 @@
     "reason": "D561: v12 turned every `#name;` into `&name;`, so a name no browser knows was drawn `&name;`; v13 keeps a `#name;` whose name core's entity table does not hold as the author wrote it (MIGRATION.md).",
     "owner": "D561",
     "since": "2026-11-13"
+  },
+  {
+    "id": "e2e/diagrams/class-diagram/nightly-check/style-dashed-properties.mmd",
+    "inputHash": "sha256:086e37ea3504129b",
+    "kind": "accept",
+    "reason": "D961: v12 rejects a `style` whose first property is dashed (`style Controller font-family:Arial`); v13 reads it as the class's styles.",
+    "owner": "D961",
+    "since": "2026-12-22"
   }
 ]

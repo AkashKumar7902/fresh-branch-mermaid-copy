@@ -43,7 +43,20 @@ export const STRUCT_START = [T.StructStart];
 export const BODY = [T.Member, T.StructStop];
 export const ANNOTATION_END = [T.AnnotationEnd];
 export const AFTER_NS_NAME = [T.SQS, T.StructStart];
-export const STYLE_PART_KINDS = [T.Alpha, T.Num, T.Colon, T.Space, T.Brkt, T.Style, T.Pct, T.Label];
+export const STYLE_PART_KINDS = [
+  T.Alpha,
+  T.Num,
+  T.Colon,
+  T.Space,
+  T.Brkt,
+  T.Style,
+  T.Pct,
+  T.Label,
+  T.Minus,
+  T.Dot,
+  T.Plus,
+  T.Punctuation,
+];
 export const STYLE_PART = kindSet(...STYLE_PART_KINDS);
 export const COMMA = [T.Comma];
 export const ALPHA = [T.Alpha];

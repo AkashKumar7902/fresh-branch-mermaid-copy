@@ -1,0 +1,11 @@
+---
+description: >-
+  A style whose first property has a dashed name (D961): `font-family:Arial`. v12 rejected the
+  statement; v13 reads it as the styles of the class.
+---
+classDiagram
+  class Controller
+  class Service
+  Controller --> Service
+  style Controller font-family:Arial,font-size:14px
+  style Service fill:#f9f,font-weight:bold
