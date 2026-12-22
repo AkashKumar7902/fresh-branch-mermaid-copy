@@ -1,6 +1,9 @@
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { detectClass } from '@mermaid-js/diagram-class/testing';
+import { inputHash, loadDivergences } from '../../divergences.ts';
 import { grammarV12 } from '../../grammar-capture.ts';
+import { DIVERGENCES_DIR } from '../../registry.ts';
 import { handWrittenVerdict, referenceVerdict, v12Syntax } from './reference.ts';
 import { grammarCapture } from './capture.ts';
 
@@ -8,11 +11,17 @@ import { grammarCapture } from './capture.ts';
  * Grammar differential (R-PARSE-9, DESIGN §13): the reference parser generated from
  * `grammar/class.ebnf` and the hand-written parser agree on accept/reject and on the AST shape
  * (statement types, namespace nesting and source ranges), and the grammar agrees with
- * mermaid 12 on what is syntax.
+ * mermaid 12 on what is syntax, except a source with a listed `accept` divergence
+ * (`divergences/class.json`: a dashed first style, D961), which v13 takes and v12 rejects.
  */
 describe('class grammar differential', () => {
   it('agrees with the hand-written parser and mermaid 12 over the corpus', async () => {
     const captured = grammarV12('class');
+    const accepted = new Set(
+      loadDivergences(fileURLToPath(new URL('class.json', DIVERGENCES_DIR)))
+        .filter((d) => d.kind === 'accept')
+        .map((d) => d.inputHash)
+    );
     const diffs: string[] = [];
     let compared = 0;
     for (const item of await grammarCapture.corpus()) {
@@ -21,7 +30,7 @@ describe('class grammar differential', () => {
       const ref = referenceVerdict(item.source);
       const hand = handWrittenVerdict(item.source);
       const v12 = captured.parse(item);
-      if (v12Syntax(v12) === !ref.accepted) {
+      if (!accepted.has(inputHash(item.source)) && v12Syntax(v12) === !ref.accepted) {
         diffs.push(
           `${item.id}: grammar ${ref.accepted ? 'accepts' : 'rejects'}, mermaid 12 ${ref.accepted ? 'rejects' : 'accepts'}`
         );

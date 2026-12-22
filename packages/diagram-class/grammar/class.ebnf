@@ -274,7 +274,7 @@ Style @Style = STYLE ALPHA styles ;
 (** `cssClass "A,B" name`: gives classes a style class. *)
 CssClass @CssClass = CSSCLASS STR ALPHA ;
 styles = style { COMMA style } ;
-style = ( ALPHA | NUM | COLON | SPACE | BRKT | STYLE | PCT | LABEL )+ ;
+style = ( ALPHA | NUM | COLON | SPACE | BRKT | STYLE | PCT | LABEL | MINUS | DOT | PLUS | PUNCTUATION )+ ;
 
 (** `callback Class "fn"`, `link Class "url"`, `click Class call fn()` or
 `click Class href "url"`, with an optional tooltip; links take an optional target. *)

@@ -3489,6 +3489,10 @@ new, as v12 wrote no classes there: the title `text.c4-title`; `g.c4-boundaries`
 | The `viewBox` from the packer's bounds, which depended on `screen.availWidth` | The layout's canvas: everything drawn, the config margins round it and the title row | D224, D454 |
 | Hand-drawn: elements sketched by roughjs | Elements through the outline hook (`node`, and `divider` for the cylinder's and the queue's rim and `fr-rect`'s frame lines); boundaries and relation lines plain, as v12; a relation label's border sketched (`label`), as every edge label's | D301, D302, D630 |
 
+## Class diagram
+
+- **A `style` or `classDef` statement may start with a dashed CSS property** (D961): `style C1 font-family:Arial` and `style C1 background-color:#fff,font-size:14px` set the styles of the class. v12 rejected a statement whose first style was dashed, because its `styleComponent` rule had no `MINUS` token; `-`, `.`, `+` and punctuation such as `!` are now read as part of a style. A value in parentheses such as `fill:rgb(255 0 0)` or `width:calc(100% - 20px)` was already kept whole by v12 and still is.
+
 ## Event modeling
 
 The event modeling parser accepts the v12 language, `eventmodeling` (oracle parity over every e2e

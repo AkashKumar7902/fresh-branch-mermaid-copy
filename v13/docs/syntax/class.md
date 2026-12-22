@@ -170,7 +170,7 @@ styles = style { COMMA style } ;
 ```
 
 ```ebnf
-style = ( ALPHA | NUM | COLON | SPACE | BRKT | STYLE | PCT | LABEL )+ ;
+style = ( ALPHA | NUM | COLON | SPACE | BRKT | STYLE | PCT | LABEL | MINUS | DOT | PLUS | PUNCTUATION )+ ;
 ```
 
 `callback Class "fn"`, `link Class "url"`, `click Class call fn()` or
